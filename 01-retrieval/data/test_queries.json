@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Q01",
+    "scenario_group": "distinct",
+    "query": "Our 850 purchase order is failing validation because the trailer segment tally does not equal what is actually in the transaction. Which runbook helps?",
+    "expected_relevant_doc_ids": [
+      "D-003"
+    ],
+    "relevance_rationale": "Explicit SE count inconsistency identifies the distinct X12 850 case."
+  },
+  {
+    "id": "Q02",
+    "scenario_group": "distinct",
+    "query": "The outbound transfer never even attempted to run last night; scheduler history has no execution entry. What should we investigate?",
+    "expected_relevant_doc_ids": [
+      "D-010"
+    ],
+    "relevance_rationale": "Absence of a scheduler attempt distinguishes a disabled trigger from transfer failures."
+  },
+  {
+    "id": "Q03",
+    "scenario_group": "distinct",
+    "query": "After our partner refreshed its SSH server fingerprint, our previously successful secure file connection warns of an unexpected server identity.",
+    "expected_relevant_doc_ids": [
+      "D-006"
+    ],
+    "relevance_rationale": "Changed server host identity distinguishes this from client-authentication issues."
+  },
+  {
+    "id": "Q04",
+    "scenario_group": "distinct",
+    "query": "Our invoice is syntactically valid, but the trading partner expects a particular reference qualifier that the document does not include.",
+    "expected_relevant_doc_ids": [
+      "D-013"
+    ],
+    "relevance_rationale": "Missing partner-required REF qualifier identifies the unique invoice mapping case."
+  },
+  {
+    "id": "Q05",
+    "scenario_group": "distinct",
+    "query": "The file was transferred, but integrity checking reports the bytes are not the same as the original.",
+    "expected_relevant_doc_ids": [
+      "D-020"
+    ],
+    "relevance_rationale": "Post-delivery checksum mismatch distinguishes it from connectivity or quota failures."
+  },
+  {
+    "id": "Q06",
+    "scenario_group": "equivalent",
+    "query": "Our remote drop location actively refuses new SSH file-delivery sessions before the login stage during the maintenance window.",
+    "expected_relevant_doc_ids": [
+      "E-01-A",
+      "E-01-B"
+    ],
+    "relevance_rationale": "Both differently worded documents describe a stopped partner SFTP listener."
+  },
+  {
+    "id": "Q07",
+    "scenario_group": "equivalent",
+    "query": "A partner renewed the certificate used to receive encrypted AS2 payloads; our sender still wraps messages using the old key and they cannot decrypt.",
+    "expected_relevant_doc_ids": [
+      "E-02-A",
+      "E-02-B"
+    ],
+    "relevance_rationale": "Both descriptions share the outdated recipient encryption key cause."
+  },
+  {
+    "id": "Q08",
+    "scenario_group": "equivalent",
+    "query": "Our scheduled delivery was resent after a lost completion acknowledgment and the receiving company processed the same business file twice.",
+    "expected_relevant_doc_ids": [
+      "E-04-A",
+      "E-04-B"
+    ],
+    "relevance_rationale": "Both descriptions concern non-idempotent replay after uncertain delivery completion."
+  },
+  {
+    "id": "Q09",
+    "scenario_group": "equivalent",
+    "query": "An encrypted batch stops during preparation because the encryption public key provided by the recipient has been withdrawn.",
+    "expected_relevant_doc_ids": [
+      "E-08-A",
+      "E-08-B"
+    ],
+    "relevance_rationale": "Both descriptions concern recipient PGP public-key revocation."
+  },
+  {
+    "id": "Q10",
+    "scenario_group": "equivalent",
+    "query": "Partner API still completes TLS but rejects bearer authorization because the access credential is no longer within its lifetime.",
+    "expected_relevant_doc_ids": [
+      "E-09-A",
+      "E-09-B"
+    ],
+    "relevance_rationale": "Both descriptions concern expiration of an OAuth access token."
+  },
+  {
+    "id": "Q11",
+    "scenario_group": "confusable",
+    "query": "Our SSH file delivery times out; egress firewall evidence explicitly shows outbound TCP 22 is being denied.",
+    "expected_relevant_doc_ids": [
+      "C-01-A"
+    ],
+    "relevance_rationale": "Firewall denial is diagnostic evidence; the offline-host case has allowed egress."
+  },
+  {
+    "id": "Q12",
+    "scenario_group": "confusable",
+    "query": "We transmitted the AS2 message, but the asynchronous receipt callback returns HTTP 401 instead of delivering the MDN.",
+    "expected_relevant_doc_ids": [
+      "C-02-B"
+    ],
+    "relevance_rationale": "HTTP 401 distinguishes callback authentication from callback DNS failure."
+  },
+  {
+    "id": "Q13",
+    "scenario_group": "confusable",
+    "query": "The trading partner rejected our signed AS2 exchange even though the content digest matches; it says our signing identity is not trusted.",
+    "expected_relevant_doc_ids": [
+      "C-06-B"
+    ],
+    "relevance_rationale": "Matching digest plus untrusted signing identity excludes payload alteration."
+  },
+  {
+    "id": "Q14",
+    "scenario_group": "confusable",
+    "query": "An authenticated API call is blocked by HTTP 403: the bearer token is accepted, but its scope does not allow the upload action.",
+    "expected_relevant_doc_ids": [
+      "C-08-B"
+    ],
+    "relevance_rationale": "Scope denial distinguishes authorization from source-IP allowlist failure."
+  },
+  {
+    "id": "Q15",
+    "scenario_group": "confusable",
+    "query": "Transfer logs show success and correct arrival, but an automated downstream retention job deleted the file shortly afterwards.",
+    "expected_relevant_doc_ids": [
+      "C-09-B"
+    ],
+    "relevance_rationale": "Deletion after arrival distinguishes post-upload retention from wrong target path."
+  }
+]

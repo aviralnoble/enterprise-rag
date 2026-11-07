@@ -1,0 +1,3 @@
+
+# C03 — Embeddings, Vector Search and Retrieval
+chromadb==1.5.9
