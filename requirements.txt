@@ -1,3 +1,7 @@
+# C03 — Vector database and retrieval
+chromadb
+pytest
 
-# C03 — Embeddings, Vector Search and Retrieval
-chromadb==1.5.9
+# C04 — LangChain abstraction comparison
+langchain-chroma
+langchain-core
