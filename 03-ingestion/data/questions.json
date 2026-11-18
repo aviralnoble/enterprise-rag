@@ -1,0 +1,1172 @@
+[
+  {
+    "question_id": "DS1-01-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating as2 certificate rollover?",
+    "evidence": [
+      {
+        "document_id": "DS1-01",
+        "start_char": 517,
+        "end_char": 673,
+        "quote": "The decisive diagnostic signal is certificate serial and trust-chain status; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-01-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for as2 certificate rollover?",
+    "evidence": [
+      {
+        "document_id": "DS1-01",
+        "start_char": 702,
+        "end_char": 894,
+        "quote": "The approved remediation is to validate the new certificate fingerprint through the approved partner channel, with the change reviewed by crypto operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-01-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the as2 certificate rollover incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-01",
+        "start_char": 920,
+        "end_char": 1088,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-02-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating sftp authentication outage?",
+    "evidence": [
+      {
+        "document_id": "DS1-02",
+        "start_char": 523,
+        "end_char": 667,
+        "quote": "The decisive diagnostic signal is SSH authentication audit code; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-02-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for sftp authentication outage?",
+    "evidence": [
+      {
+        "document_id": "DS1-02",
+        "start_char": 696,
+        "end_char": 887,
+        "quote": "The approved remediation is to restore the authorized machine credential from the controlled secret store, with the change reviewed by identity operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-02-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the sftp authentication outage incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-02",
+        "start_char": 913,
+        "end_char": 1081,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-03-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating x12 850 validation failure?",
+    "evidence": [
+      {
+        "document_id": "DS1-03",
+        "start_char": 516,
+        "end_char": 673,
+        "quote": "The decisive diagnostic signal is SE01 declared count versus actual segments; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-03-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for x12 850 validation failure?",
+    "evidence": [
+      {
+        "document_id": "DS1-03",
+        "start_char": 702,
+        "end_char": 869,
+        "quote": "The approved remediation is to correct the outbound mapping and rerun X12 validation, with the change reviewed by EDI mapping team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-03-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the x12 850 validation failure incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-03",
+        "start_char": 895,
+        "end_char": 1063,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-04-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating edifact contrl rejection?",
+    "evidence": [
+      {
+        "document_id": "DS1-04",
+        "start_char": 513,
+        "end_char": 661,
+        "quote": "The decisive diagnostic signal is agreed message-release identifier; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-04-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for edifact contrl rejection?",
+    "evidence": [
+      {
+        "document_id": "DS1-04",
+        "start_char": 690,
+        "end_char": 877,
+        "quote": "The approved remediation is to select the partner-approved EDIFACT release before retransmission, with the change reviewed by partner integration team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-04-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the edifact contrl rejection incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-04",
+        "start_char": 903,
+        "end_char": 1071,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-05-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating mft staging capacity incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-05",
+        "start_char": 520,
+        "end_char": 671,
+        "quote": "The decisive diagnostic signal is free space and file-retention report; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-05-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for mft staging capacity incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-05",
+        "start_char": 700,
+        "end_char": 880,
+        "quote": "The approved remediation is to remove only approved temporary artifacts after retention checks, with the change reviewed by platform operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-05-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the mft staging capacity incident incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-05",
+        "start_char": 906,
+        "end_char": 1074,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-06-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating as2 asynchronous receipt delay?",
+    "evidence": [
+      {
+        "document_id": "DS1-06",
+        "start_char": 512,
+        "end_char": 675,
+        "quote": "The decisive diagnostic signal is callback DNS resolution and HTTP response status; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-06-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for as2 asynchronous receipt delay?",
+    "evidence": [
+      {
+        "document_id": "DS1-06",
+        "start_char": 704,
+        "end_char": 876,
+        "quote": "The approved remediation is to verify callback reachability before requesting MDN replay, with the change reviewed by AS2 gateway owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-06-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the as2 asynchronous receipt delay incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-06",
+        "start_char": 902,
+        "end_char": 1070,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-07-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating sftp host-key rotation?",
+    "evidence": [
+      {
+        "document_id": "DS1-07",
+        "start_char": 514,
+        "end_char": 685,
+        "quote": "The decisive diagnostic signal is pinned key compared with separately verified fingerprint; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-07-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for sftp host-key rotation?",
+    "evidence": [
+      {
+        "document_id": "DS1-07",
+        "start_char": 714,
+        "end_char": 896,
+        "quote": "The approved remediation is to verify the replacement host key out of band before changing trust, with the change reviewed by security operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-07-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the sftp host-key rotation incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-07",
+        "start_char": 922,
+        "end_char": 1090,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-08-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating x12 810 duplicate invoice?",
+    "evidence": [
+      {
+        "document_id": "DS1-08",
+        "start_char": 520,
+        "end_char": 683,
+        "quote": "The decisive diagnostic signal is duplicate invoice key in receiver reconciliation; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-08-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for x12 810 duplicate invoice?",
+    "evidence": [
+      {
+        "document_id": "DS1-08",
+        "start_char": 712,
+        "end_char": 889,
+        "quote": "The approved remediation is to reconcile previously accepted invoice before any retry, with the change reviewed by finance integration owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-08-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the x12 810 duplicate invoice incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-08",
+        "start_char": 915,
+        "end_char": 1083,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-09-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating https upload authorization failure?",
+    "evidence": [
+      {
+        "document_id": "DS1-09",
+        "start_char": 521,
+        "end_char": 670,
+        "quote": "The decisive diagnostic signal is token scopes and HTTP 403 response; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-09-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for https upload authorization failure?",
+    "evidence": [
+      {
+        "document_id": "DS1-09",
+        "start_char": 699,
+        "end_char": 883,
+        "quote": "The approved remediation is to request only the approved upload scope for the service identity, with the change reviewed by API authorization owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-09-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the https upload authorization failure incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-09",
+        "start_char": 909,
+        "end_char": 1077,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-10-Q1",
+    "set_id": "ds1",
+    "question": "Which diagnostic signal should be correlated when investigating mft transfer integrity mismatch?",
+    "evidence": [
+      {
+        "document_id": "DS1-10",
+        "start_char": 522,
+        "end_char": 675,
+        "quote": "The decisive diagnostic signal is source and destination digest mismatch; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-10-Q2",
+    "set_id": "ds1",
+    "question": "What is the approved remediation for mft transfer integrity mismatch?",
+    "evidence": [
+      {
+        "document_id": "DS1-10",
+        "start_char": 704,
+        "end_char": 886,
+        "quote": "The approved remediation is to quarantine the destination copy and retransmit verified bytes, with the change reviewed by transfer integrity team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS1-10-Q3",
+    "set_id": "ds1",
+    "question": "What evidence is required before closing the mft transfer integrity mismatch incident?",
+    "evidence": [
+      {
+        "document_id": "DS1-10",
+        "start_char": 912,
+        "end_char": 1080,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-01-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating as2 certificate rollover?",
+    "evidence": [
+      {
+        "document_id": "DS2-01",
+        "start_char": 517,
+        "end_char": 673,
+        "quote": "The decisive diagnostic signal is certificate serial and trust-chain status; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-01-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for as2 certificate rollover?",
+    "evidence": [
+      {
+        "document_id": "DS2-01",
+        "start_char": 702,
+        "end_char": 894,
+        "quote": "The approved remediation is to validate the new certificate fingerprint through the approved partner channel, with the change reviewed by crypto operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-01-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the as2 certificate rollover incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-01",
+        "start_char": 920,
+        "end_char": 1088,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-02-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating sftp authentication outage?",
+    "evidence": [
+      {
+        "document_id": "DS2-02",
+        "start_char": 523,
+        "end_char": 667,
+        "quote": "The decisive diagnostic signal is SSH authentication audit code; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-02-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for sftp authentication outage?",
+    "evidence": [
+      {
+        "document_id": "DS2-02",
+        "start_char": 696,
+        "end_char": 887,
+        "quote": "The approved remediation is to restore the authorized machine credential from the controlled secret store, with the change reviewed by identity operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-02-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the sftp authentication outage incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-02",
+        "start_char": 913,
+        "end_char": 1081,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-03-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating x12 850 validation failure?",
+    "evidence": [
+      {
+        "document_id": "DS2-03",
+        "start_char": 516,
+        "end_char": 673,
+        "quote": "The decisive diagnostic signal is SE01 declared count versus actual segments; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-03-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for x12 850 validation failure?",
+    "evidence": [
+      {
+        "document_id": "DS2-03",
+        "start_char": 702,
+        "end_char": 869,
+        "quote": "The approved remediation is to correct the outbound mapping and rerun X12 validation, with the change reviewed by EDI mapping team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-03-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the x12 850 validation failure incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-03",
+        "start_char": 895,
+        "end_char": 1063,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-04-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating edifact contrl rejection?",
+    "evidence": [
+      {
+        "document_id": "DS2-04",
+        "start_char": 513,
+        "end_char": 661,
+        "quote": "The decisive diagnostic signal is agreed message-release identifier; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-04-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for edifact contrl rejection?",
+    "evidence": [
+      {
+        "document_id": "DS2-04",
+        "start_char": 690,
+        "end_char": 877,
+        "quote": "The approved remediation is to select the partner-approved EDIFACT release before retransmission, with the change reviewed by partner integration team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-04-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the edifact contrl rejection incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-04",
+        "start_char": 903,
+        "end_char": 1071,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-05-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating mft staging capacity incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-05",
+        "start_char": 520,
+        "end_char": 671,
+        "quote": "The decisive diagnostic signal is free space and file-retention report; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-05-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for mft staging capacity incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-05",
+        "start_char": 700,
+        "end_char": 880,
+        "quote": "The approved remediation is to remove only approved temporary artifacts after retention checks, with the change reviewed by platform operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-05-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the mft staging capacity incident incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-05",
+        "start_char": 906,
+        "end_char": 1074,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-06-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating as2 asynchronous receipt delay?",
+    "evidence": [
+      {
+        "document_id": "DS2-06",
+        "start_char": 512,
+        "end_char": 675,
+        "quote": "The decisive diagnostic signal is callback DNS resolution and HTTP response status; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-06-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for as2 asynchronous receipt delay?",
+    "evidence": [
+      {
+        "document_id": "DS2-06",
+        "start_char": 704,
+        "end_char": 876,
+        "quote": "The approved remediation is to verify callback reachability before requesting MDN replay, with the change reviewed by AS2 gateway owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-06-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the as2 asynchronous receipt delay incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-06",
+        "start_char": 902,
+        "end_char": 1070,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-07-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating sftp host-key rotation?",
+    "evidence": [
+      {
+        "document_id": "DS2-07",
+        "start_char": 514,
+        "end_char": 685,
+        "quote": "The decisive diagnostic signal is pinned key compared with separately verified fingerprint; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-07-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for sftp host-key rotation?",
+    "evidence": [
+      {
+        "document_id": "DS2-07",
+        "start_char": 714,
+        "end_char": 896,
+        "quote": "The approved remediation is to verify the replacement host key out of band before changing trust, with the change reviewed by security operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-07-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the sftp host-key rotation incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-07",
+        "start_char": 922,
+        "end_char": 1090,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-08-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating x12 810 duplicate invoice?",
+    "evidence": [
+      {
+        "document_id": "DS2-08",
+        "start_char": 520,
+        "end_char": 683,
+        "quote": "The decisive diagnostic signal is duplicate invoice key in receiver reconciliation; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-08-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for x12 810 duplicate invoice?",
+    "evidence": [
+      {
+        "document_id": "DS2-08",
+        "start_char": 712,
+        "end_char": 889,
+        "quote": "The approved remediation is to reconcile previously accepted invoice before any retry, with the change reviewed by finance integration owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-08-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the x12 810 duplicate invoice incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-08",
+        "start_char": 915,
+        "end_char": 1083,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-09-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating https upload authorization failure?",
+    "evidence": [
+      {
+        "document_id": "DS2-09",
+        "start_char": 521,
+        "end_char": 670,
+        "quote": "The decisive diagnostic signal is token scopes and HTTP 403 response; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-09-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for https upload authorization failure?",
+    "evidence": [
+      {
+        "document_id": "DS2-09",
+        "start_char": 699,
+        "end_char": 883,
+        "quote": "The approved remediation is to request only the approved upload scope for the service identity, with the change reviewed by API authorization owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-09-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the https upload authorization failure incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-09",
+        "start_char": 909,
+        "end_char": 1077,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-10-Q1",
+    "set_id": "ds2",
+    "question": "Which diagnostic signal should be correlated when investigating mft transfer integrity mismatch?",
+    "evidence": [
+      {
+        "document_id": "DS2-10",
+        "start_char": 522,
+        "end_char": 675,
+        "quote": "The decisive diagnostic signal is source and destination digest mismatch; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-10-Q2",
+    "set_id": "ds2",
+    "question": "What is the approved remediation for mft transfer integrity mismatch?",
+    "evidence": [
+      {
+        "document_id": "DS2-10",
+        "start_char": 704,
+        "end_char": 886,
+        "quote": "The approved remediation is to quarantine the destination copy and retransmit verified bytes, with the change reviewed by transfer integrity team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS2-10-Q3",
+    "set_id": "ds2",
+    "question": "What evidence is required before closing the mft transfer integrity mismatch incident?",
+    "evidence": [
+      {
+        "document_id": "DS2-10",
+        "start_char": 912,
+        "end_char": 1080,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-01-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating as2 certificate rollover?",
+    "evidence": [
+      {
+        "document_id": "DS3-01",
+        "start_char": 517,
+        "end_char": 673,
+        "quote": "The decisive diagnostic signal is certificate serial and trust-chain status; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-01-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for as2 certificate rollover?",
+    "evidence": [
+      {
+        "document_id": "DS3-01",
+        "start_char": 702,
+        "end_char": 894,
+        "quote": "The approved remediation is to validate the new certificate fingerprint through the approved partner channel, with the change reviewed by crypto operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-01-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the as2 certificate rollover incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-01",
+        "start_char": 920,
+        "end_char": 1088,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-02-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating sftp authentication outage?",
+    "evidence": [
+      {
+        "document_id": "DS3-02",
+        "start_char": 523,
+        "end_char": 667,
+        "quote": "The decisive diagnostic signal is SSH authentication audit code; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-02-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for sftp authentication outage?",
+    "evidence": [
+      {
+        "document_id": "DS3-02",
+        "start_char": 696,
+        "end_char": 887,
+        "quote": "The approved remediation is to restore the authorized machine credential from the controlled secret store, with the change reviewed by identity operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-02-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the sftp authentication outage incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-02",
+        "start_char": 913,
+        "end_char": 1081,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-03-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating x12 850 validation failure?",
+    "evidence": [
+      {
+        "document_id": "DS3-03",
+        "start_char": 516,
+        "end_char": 673,
+        "quote": "The decisive diagnostic signal is SE01 declared count versus actual segments; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-03-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for x12 850 validation failure?",
+    "evidence": [
+      {
+        "document_id": "DS3-03",
+        "start_char": 702,
+        "end_char": 869,
+        "quote": "The approved remediation is to correct the outbound mapping and rerun X12 validation, with the change reviewed by EDI mapping team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-03-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the x12 850 validation failure incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-03",
+        "start_char": 895,
+        "end_char": 1063,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-04-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating edifact contrl rejection?",
+    "evidence": [
+      {
+        "document_id": "DS3-04",
+        "start_char": 513,
+        "end_char": 661,
+        "quote": "The decisive diagnostic signal is agreed message-release identifier; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-04-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for edifact contrl rejection?",
+    "evidence": [
+      {
+        "document_id": "DS3-04",
+        "start_char": 690,
+        "end_char": 877,
+        "quote": "The approved remediation is to select the partner-approved EDIFACT release before retransmission, with the change reviewed by partner integration team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-04-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the edifact contrl rejection incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-04",
+        "start_char": 903,
+        "end_char": 1071,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-05-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating mft staging capacity incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-05",
+        "start_char": 520,
+        "end_char": 671,
+        "quote": "The decisive diagnostic signal is free space and file-retention report; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-05-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for mft staging capacity incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-05",
+        "start_char": 700,
+        "end_char": 880,
+        "quote": "The approved remediation is to remove only approved temporary artifacts after retention checks, with the change reviewed by platform operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-05-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the mft staging capacity incident incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-05",
+        "start_char": 906,
+        "end_char": 1074,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-06-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating as2 asynchronous receipt delay?",
+    "evidence": [
+      {
+        "document_id": "DS3-06",
+        "start_char": 512,
+        "end_char": 675,
+        "quote": "The decisive diagnostic signal is callback DNS resolution and HTTP response status; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-06-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for as2 asynchronous receipt delay?",
+    "evidence": [
+      {
+        "document_id": "DS3-06",
+        "start_char": 704,
+        "end_char": 876,
+        "quote": "The approved remediation is to verify callback reachability before requesting MDN replay, with the change reviewed by AS2 gateway owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-06-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the as2 asynchronous receipt delay incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-06",
+        "start_char": 902,
+        "end_char": 1070,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-07-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating sftp host-key rotation?",
+    "evidence": [
+      {
+        "document_id": "DS3-07",
+        "start_char": 514,
+        "end_char": 685,
+        "quote": "The decisive diagnostic signal is pinned key compared with separately verified fingerprint; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-07-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for sftp host-key rotation?",
+    "evidence": [
+      {
+        "document_id": "DS3-07",
+        "start_char": 714,
+        "end_char": 896,
+        "quote": "The approved remediation is to verify the replacement host key out of band before changing trust, with the change reviewed by security operations and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-07-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the sftp host-key rotation incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-07",
+        "start_char": 922,
+        "end_char": 1090,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-08-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating x12 810 duplicate invoice?",
+    "evidence": [
+      {
+        "document_id": "DS3-08",
+        "start_char": 520,
+        "end_char": 683,
+        "quote": "The decisive diagnostic signal is duplicate invoice key in receiver reconciliation; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-08-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for x12 810 duplicate invoice?",
+    "evidence": [
+      {
+        "document_id": "DS3-08",
+        "start_char": 712,
+        "end_char": 889,
+        "quote": "The approved remediation is to reconcile previously accepted invoice before any retry, with the change reviewed by finance integration owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-08-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the x12 810 duplicate invoice incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-08",
+        "start_char": 915,
+        "end_char": 1083,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-09-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating https upload authorization failure?",
+    "evidence": [
+      {
+        "document_id": "DS3-09",
+        "start_char": 521,
+        "end_char": 670,
+        "quote": "The decisive diagnostic signal is token scopes and HTTP 403 response; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-09-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for https upload authorization failure?",
+    "evidence": [
+      {
+        "document_id": "DS3-09",
+        "start_char": 699,
+        "end_char": 883,
+        "quote": "The approved remediation is to request only the approved upload scope for the service identity, with the change reviewed by API authorization owner and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-09-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the https upload authorization failure incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-09",
+        "start_char": 909,
+        "end_char": 1077,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-10-Q1",
+    "set_id": "ds3",
+    "question": "Which diagnostic signal should be correlated when investigating mft transfer integrity mismatch?",
+    "evidence": [
+      {
+        "document_id": "DS3-10",
+        "start_char": 522,
+        "end_char": 675,
+        "quote": "The decisive diagnostic signal is source and destination digest mismatch; correlate it with the failed transfer identifier before selecting a root cause."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-10-Q2",
+    "set_id": "ds3",
+    "question": "What is the approved remediation for mft transfer integrity mismatch?",
+    "evidence": [
+      {
+        "document_id": "DS3-10",
+        "start_char": 704,
+        "end_char": 886,
+        "quote": "The approved remediation is to quarantine the destination copy and retransmit verified bytes, with the change reviewed by transfer integrity team and tested before any queued replay."
+      }
+    ]
+  },
+  {
+    "question_id": "DS3-10-Q3",
+    "set_id": "ds3",
+    "question": "What evidence is required before closing the mft transfer integrity mismatch incident?",
+    "evidence": [
+      {
+        "document_id": "DS3-10",
+        "start_char": 912,
+        "end_char": 1080,
+        "quote": "The release gate is an explicit partner-side acceptance check plus reconciliation of the original business transfer ID; a successful connection alone is not sufficient."
+      }
+    ]
+  }
+]

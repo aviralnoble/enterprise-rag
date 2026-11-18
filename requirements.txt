@@ -5,3 +5,9 @@ pytest
 # C04 — LangChain abstraction comparison
 langchain-chroma
 langchain-core
+
+# environment and record it when the C05 experiment is run.
+sentence-transformers>=3.3,<6
+transformers>=4.48,<5
+tokenizers>=0.21
+numpy>=1.26,<3
