@@ -1,0 +1,17 @@
+{
+  "model": "Alibaba-NLP/gte-modernbert-base",
+  "revision": "e7f32e3",
+  "device": "cpu",
+  "plan_sha256": "1187d15e51b17243dd208a8f730c94fbeb967cad1e9089c598c0d60fe23175d8",
+  "chunk_counts": {
+    "c05_ds1_1024": 10,
+    "c05_ds1_256": 30,
+    "c05_ds1_512": 20,
+    "c05_ds2_1024": 20,
+    "c05_ds2_256": 50,
+    "c05_ds2_512": 30,
+    "c05_ds3_1024": 30,
+    "c05_ds3_256": 107,
+    "c05_ds3_512": 57
+  }
+}
