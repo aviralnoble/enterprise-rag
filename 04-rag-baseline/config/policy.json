@@ -1,0 +1,5 @@
+{
+  "POL-01": "certificate serial and trust-chain status",
+  "POL-02": "free space and file-retention report",
+  "POL-03": "source and destination digest mismatch"
+}
