@@ -15,6 +15,9 @@ from uuid import uuid4
 
 from langsmith import tracing_context
 
+from enterprise_rag.chroma_store import ChromaStore, DISTANCE_METRIC
+from enterprise_rag.index_profiles import C05_CHUNK_SIZE, C05_OVERLAP
+
 from evaluation.evaluator import METRICS, aggregate, evaluate
 from rag.pipeline import Pipeline
 from rag.policy import Policy
@@ -131,7 +134,8 @@ def main():
     args = parser.parse_args()
     if not args.live:
         parser.error("The baseline requires --live and prior execution authorization")
-    if args.db.is_absolute() or not args.db.resolve().is_relative_to(ROOT):
+    path = (ROOT / args.db).resolve()
+    if args.db.is_absolute() or not path.is_relative_to(ROOT):
         parser.error("--db must be a repository-relative path")
     try:
         env, tracing = runtime_settings()
@@ -142,63 +146,65 @@ def main():
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     with tracing_context(enabled=False):
-        return execute(args.db, env, tracing)
+        return execute(path, env, tracing)
 
 
 def execute(path, env, tracing):
     sources = verified_sources()
     policy = Policy(sources)
-    retrieval = Retrieval(ROOT / path, sources)
-    cases, dataset_hash = load_cases(policy, retrieval.chunks)
-    generation, judge = models(env)
-    pipeline = Pipeline(retrieval, policy, generation)
-    tracer = Tracer.connect(policy, env, tracing)
-    if tracing and tracer.state != "ready":
-        print(json.dumps({"trace_status": tracer.state, "trace_hint": trace_hint(tracer.state)}),
-              flush=True)
-    from embeddings import MODEL_NAME, MODEL_REVISION
+    with ChromaStore.open_existing(path) as store:
+        retrieval = Retrieval(store, sources)
+        cases, dataset_hash = load_cases(policy, retrieval.chunks)
+        generation, judge = models(env)
+        pipeline = Pipeline(retrieval, policy, generation)
+        tracer = Tracer.connect(policy, env, tracing)
+        if tracing and tracer.state != "ready":
+            print(json.dumps({"trace_status": tracer.state, "trace_hint": trace_hint(tracer.state)}),
+                  flush=True)
+        from enterprise_rag.embeddings import MODEL_NAME, MODEL_REVISION
 
-    configuration = {
-        "dataset_sha256": dataset_hash,
-        "policy_sha256": digest(json.dumps(policy.values, sort_keys=True).encode()),
-        "store_path": path.as_posix(),
-        "collections": {item.name: str(item.id) for item in retrieval.collections},
-        "chunk_content_sha256": digest(json.dumps(sorted(
-            (chunk.id, chunk.text) for chunk in retrieval.chunks.values())).encode()),
-        "retrieval": {"top_k": TOP_K, "distance": "cosine", "chunk_size": 512,
-                      "overlap_tokens": 32, "merge": "distance_then_chunk_id"},
-        "embedding": {"model": MODEL_NAME, "revision": MODEL_REVISION,
-                      "normalized": True, "device": "cpu", "batch_size": 4},
-        "generation": generation.config() | {"prompt_version": GENERATION_PROMPT_VERSION,
-                                             "prompt_sha256": digest(GENERATION_PROMPT.encode())},
-        "judge": judge.config() | {"prompt_version": JUDGE_PROMPT_VERSION,
-                                   "prompt_sha256": digest(JUDGE_PROMPT.encode())},
-        "tracing": {"enabled": tracing, "agent_id": AGENT_ID, "environment": AGENT_ENVIRONMENT},
-        "python": platform.python_version(),
-        "packages": {name: version(name) for name in (
-            "chromadb", "anthropic", "langsmith", "python-dotenv", "pydantic",
-            "sentence-transformers", "transformers", "torch", "tokenizers", "numpy")},
-    }
-    summaries = []
-    for _ in range(2):
-        rows = run_once(cases, pipeline, judge, tracer, configuration)
-        append_run(OUTPUT, rows)
-        means = aggregate(rows)
-        summaries.append(means)
-        trace_statuses = Counter(row["trace_status"] for row in rows)
-        print(json.dumps({"run_id": rows[0]["run_id"], "queries": len(rows),
-                          "accepted": sum(row["baseline_accepted"] for row in rows),
-                          "metrics": means, "trace_status": trace_statuses,
-                          "trace_hints": {status: trace_hint(status) for status in trace_statuses
-                                          if ":" in status},
-                          "judge_status": Counter(row["judge_status"] for row in rows)}), flush=True)
-    differences = {}
-    for name, first in summaries[0].items():
-        second = summaries[1][name]
-        differences[name] = {"mean_delta": second["mean"] - first["mean"]
-                             if second["mean"] is not None and first["mean"] is not None else None,
-                             "applicable_count_delta": second["n"] - first["n"]}
-    print(json.dumps({"second_minus_first": differences}), flush=True)
+        configuration = {
+            "dataset_sha256": dataset_hash,
+            "policy_sha256": digest(json.dumps(policy.values, sort_keys=True).encode()),
+            "store_path": store.path.relative_to(ROOT).as_posix(),
+            "collections": {item.name: str(item.id) for item in retrieval.collections},
+            "chunk_content_sha256": digest(json.dumps(sorted(
+                (chunk.id, chunk.text) for chunk in retrieval.chunks.values())).encode()),
+            "retrieval": {"top_k": TOP_K, "distance": DISTANCE_METRIC, "chunk_size": C05_CHUNK_SIZE,
+                          "overlap_tokens": C05_OVERLAP, "merge": "distance_then_chunk_id"},
+            "embedding": {"model": MODEL_NAME, "revision": MODEL_REVISION,
+                          "normalized": True, "device": "cpu", "batch_size": 4,
+                          "index_revision_provenance": "unverified"},
+            "generation": generation.config() | {"prompt_version": GENERATION_PROMPT_VERSION,
+                                                 "prompt_sha256": digest(GENERATION_PROMPT.encode())},
+            "judge": judge.config() | {"prompt_version": JUDGE_PROMPT_VERSION,
+                                       "prompt_sha256": digest(JUDGE_PROMPT.encode())},
+            "tracing": {"enabled": tracing, "agent_id": AGENT_ID, "environment": AGENT_ENVIRONMENT},
+            "python": platform.python_version(),
+            "packages": {name: version(name) for name in (
+                "chromadb", "anthropic", "langsmith", "python-dotenv", "pydantic",
+                "sentence-transformers", "transformers", "torch", "tokenizers", "numpy")},
+        }
+        summaries = []
+        for _ in range(2):
+            rows = run_once(cases, pipeline, judge, tracer, configuration)
+            append_run(OUTPUT, rows)
+            means = aggregate(rows)
+            summaries.append(means)
+            trace_statuses = Counter(row["trace_status"] for row in rows)
+            print(json.dumps({"run_id": rows[0]["run_id"], "queries": len(rows),
+                              "accepted": sum(row["baseline_accepted"] for row in rows),
+                              "metrics": means, "trace_status": trace_statuses,
+                              "trace_hints": {status: trace_hint(status) for status in trace_statuses
+                                              if ":" in status},
+                              "judge_status": Counter(row["judge_status"] for row in rows)}), flush=True)
+        differences = {}
+        for name, first in summaries[0].items():
+            second = summaries[1][name]
+            differences[name] = {"mean_delta": second["mean"] - first["mean"]
+                                 if second["mean"] is not None and first["mean"] is not None else None,
+                                 "applicable_count_delta": second["n"] - first["n"]}
+        print(json.dumps({"second_minus_first": differences}), flush=True)
 
 
 if __name__ == "__main__":

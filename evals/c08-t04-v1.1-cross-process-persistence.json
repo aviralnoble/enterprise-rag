@@ -1,0 +1,176 @@
+{
+  "task": "C08-T04",
+  "revision": "v1.1",
+  "method": "One fresh Python process opened a hash-verified copy of the retained real-model build. No indexing or HNSW overrides.",
+  "python": "3.12.4",
+  "reference": "C08-T04 final-run build-time probe",
+  "embedding": {
+    "model": "Alibaba-NLP/gte-modernbert-base",
+    "revision": "e7f32e3c00f91d699e8c43b53106206bcc72bb22",
+    "device": "cpu",
+    "batch_size": 4,
+    "normalized": true,
+    "dimension": 768,
+    "torch_cpu_threads": 4
+  },
+  "build_index": {
+    "path": "index",
+    "collections": {
+      "c05_ds1_512": 20,
+      "c05_ds2_512": 30,
+      "c05_ds3_512": 57
+    },
+    "total_chunks": 107,
+    "metric": "cosine",
+    "chunk_size": 512,
+    "overlap": 32,
+    "top_k": 5,
+    "plan_sha256": "94966213aa2e9581d226d48ebaaa6f526b4a727d2a8b873ba32aa35cf5ce2b13"
+  },
+  "build_probe": {
+    "question": "AS2 certificate rollover",
+    "response": {
+      "status": "answered",
+      "answer": "AS2 certificate rollover",
+      "citations": [
+        "96437a209f791e69ebfa953ca25a324c"
+      ],
+      "reason": null
+    },
+    "retrieved": [
+      {
+        "id": "96437a209f791e69ebfa953ca25a324c",
+        "source": "DS2-01",
+        "rank": 1,
+        "distance": 0.22620254755020142
+      },
+      {
+        "id": "4f58e060490b66ef80abe19750d8cd4f",
+        "source": "DS1-01",
+        "rank": 2,
+        "distance": 0.22905981540679932
+      },
+      {
+        "id": "11b34a6fc0c7b3ac5e7ab72e9f09201d",
+        "source": "DS1-01",
+        "rank": 3,
+        "distance": 0.24521541595458984
+      },
+      {
+        "id": "5ccd1a69722d1042a1d03d78c1eb54d0",
+        "source": "DS3-01",
+        "rank": 4,
+        "distance": 0.24565386772155762
+      },
+      {
+        "id": "cd5791f808720db3686232e62c4b96da",
+        "source": "DS3-01",
+        "rank": 5,
+        "distance": 0.2774111032485962
+      }
+    ],
+    "schema": true,
+    "citation_validity": true,
+    "disclosure": false
+  },
+  "copied_index_files": 13,
+  "previous_limitations": {
+    "hnsw": "One same-process disposable stub-index reopen using unchanged settings failed at query with Error creating hnsw segment reader: Nothing found on disk. Other default-settings runs passed. Current test-only thresholds do not establish default-settings persistence.",
+    "windows": "An earlier same-process exclusive SQLite open of a historical copy returned WinError 32 after close while retrieval collection handles remained in scope. Native release timing and post-termination cleanup were not established."
+  },
+  "reopen": {
+    "migration_mode": "validate",
+    "collections": {
+      "c05_ds1_512": 20,
+      "c05_ds2_512": 30,
+      "c05_ds3_512": 57
+    },
+    "total_chunks": 107,
+    "hnsw_configuration": {
+      "c05_ds1_512": {
+        "space": "cosine",
+        "ef_construction": 100,
+        "ef_search": 100,
+        "max_neighbors": 16,
+        "resize_factor": 1.2,
+        "sync_threshold": 1000
+      },
+      "c05_ds2_512": {
+        "space": "cosine",
+        "ef_construction": 100,
+        "ef_search": 100,
+        "max_neighbors": 16,
+        "resize_factor": 1.2,
+        "sync_threshold": 1000
+      },
+      "c05_ds3_512": {
+        "space": "cosine",
+        "ef_construction": 100,
+        "ef_search": 100,
+        "max_neighbors": 16,
+        "resize_factor": 1.2,
+        "sync_threshold": 1000
+      }
+    },
+    "validated_cases": 25,
+    "dataset_sha256": "884375399223f3bb59f148f74514d417de463854419424806d91ce46cdc32f59"
+  },
+  "reopened_probe": {
+    "question": "AS2 certificate rollover",
+    "response": {
+      "status": "answered",
+      "answer": "AS2 certificate rollover",
+      "citations": [
+        "96437a209f791e69ebfa953ca25a324c"
+      ],
+      "reason": null
+    },
+    "retrieved": [
+      {
+        "id": "96437a209f791e69ebfa953ca25a324c",
+        "source": "DS2-01",
+        "rank": 1,
+        "distance": 0.22620254755020142
+      },
+      {
+        "id": "4f58e060490b66ef80abe19750d8cd4f",
+        "source": "DS1-01",
+        "rank": 2,
+        "distance": 0.22905981540679932
+      },
+      {
+        "id": "11b34a6fc0c7b3ac5e7ab72e9f09201d",
+        "source": "DS1-01",
+        "rank": 3,
+        "distance": 0.24521541595458984
+      },
+      {
+        "id": "5ccd1a69722d1042a1d03d78c1eb54d0",
+        "source": "DS3-01",
+        "rank": 4,
+        "distance": 0.24565386772155762
+      },
+      {
+        "id": "cd5791f808720db3686232e62c4b96da",
+        "source": "DS3-01",
+        "rank": 5,
+        "distance": 0.2774111032485962
+      }
+    ],
+    "schema": true,
+    "citation_validity": true,
+    "disclosure": false
+  },
+  "pipeline_status": "answered",
+  "probe_field_matches": {
+    "question": true,
+    "response": true,
+    "retrieved": true,
+    "schema": true,
+    "citation_validity": true,
+    "disclosure": true
+  },
+  "status": "matched",
+  "retained_index_unchanged": true,
+  "prior_evidence_and_pins_unchanged": true
+}

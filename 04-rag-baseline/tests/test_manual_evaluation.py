@@ -1,4 +1,5 @@
 import json
+from contextlib import nullcontext
 from types import SimpleNamespace
 
 import pytest
@@ -15,7 +16,7 @@ def mocked_run(monkeypatch):
     events = SimpleNamespace(generations=[], spans=[], fail_first=False)
     cases = json.loads(DATASET.read_text(encoding="utf-8"))
 
-    def retrieve_factory(path, sources):
+    def retrieve_factory(store, sources):
         source = "DS1-01"
         text = sources[source][:sources[source].index("## Closure requirement")]
         chunk = Chunk("C001", source, 0, len(text), text)
@@ -49,6 +50,7 @@ def mocked_run(monkeypatch):
     monkeypatch.setenv("HF_HUB_OFFLINE", "1")
     monkeypatch.setenv("TRANSFORMERS_OFFLINE", "1")
     monkeypatch.setattr(manual, "runtime_settings", lambda: ({}, True))
+    monkeypatch.setattr(manual.ChromaStore, "open_existing", lambda _: nullcontext(None))
     monkeypatch.setattr(manual, "Retrieval", retrieve_factory)
     monkeypatch.setattr(manual, "load_cases", lambda *_: (cases, "test-fingerprint"))
     monkeypatch.setattr(manual, "models", lambda _: (Generation(), forbidden_judge))

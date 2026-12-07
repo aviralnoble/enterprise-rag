@@ -1,7 +1,7 @@
 """Validate fixture token lengths against the actual chosen model tokenizer."""
 import argparse
 from collections import defaultdict
-from embeddings import Embedder
+from enterprise_rag.embeddings import MODEL_NAME, MODEL_REVISION
 from ingest import documents
 
 LIMITS = {'ds1': (350,550), 'ds2': (900,1300), 'ds3': (2000,3000)}
@@ -11,7 +11,6 @@ def main():
     parser.add_argument('--strict',action='store_true',help='Fail if any source is outside the agreed length ranges')
     a = parser.parse_args()
     from transformers import AutoTokenizer
-    from embeddings import MODEL_NAME, MODEL_REVISION
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, revision=MODEL_REVISION, use_fast=True)
     failed=[]
     for record, content in documents():

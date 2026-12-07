@@ -9,7 +9,10 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from embeddings import Embedder
+from enterprise_rag.chroma_store import ChromaStore
+from enterprise_rag.chunking import SIZES
+from enterprise_rag.embeddings import Embedder
+from enterprise_rag.index_profiles import C05_PREFIX
 from ingest import DATA, DB, ROOT, SETS, documents
 
 
@@ -54,36 +57,36 @@ def verify_questions(questions, source):
 
 
 def evaluate(db_path=DB, device='cpu', batch_size=4):
-    import chromadb
     sources = {r['document_id']: text for r, text in documents()}
     questions = json.loads((DATA/'questions.json').read_text(encoding='utf-8'))
     verify_questions(questions, sources)
     encoder = Embedder(device=device, batch_size=batch_size)
-    client = chromadb.PersistentClient(path=str(db_path))
-    results = []
-    for set_id in SETS:
-        questions_for_set = [q for q in questions if q['set_id'] == set_id]
-        query_vectors = encoder.encode([q['question'] for q in questions_for_set])
-        for size in (256,512,1024):
-            name = f'c05_{set_id}_{size}'
-            collection = client.get_collection(name)
-            if collection.count() < 5:
-                raise ValueError(f'Not enough indexed chunks: {name}')
-            for q, vec in zip(questions_for_set, query_vectors):
-                retrieved = collection.query(query_embeddings=[vec], n_results=5,
-                                             include=['metadatas','distances'])
-                records = retrieved['metadatas'][0]
-                rank = next((i+1 for i, item in enumerate(records)
-                             if sufficient(item, q['evidence'])), None)
-                results.append({'collection': name, 'set_id': set_id, 'chunk_size': size,
-                                'question_id': q['question_id'],
-                                'hit1': int(rank is not None and rank<=1),
-                                'hit3': int(rank is not None and rank<=3),
-                                'hit5': int(rank is not None),
-                                'rr': 1.0/rank if rank else 0.0,
-                                'coverage5': evidence_coverage(records, q['evidence']),
-                                'first_sufficient_rank': rank or '',
-                                'retrieved_ids': '|'.join(retrieved['ids'][0])})
+    with ChromaStore.open_existing(db_path) as store:
+        client = store.client
+        results = []
+        for set_id in SETS:
+            questions_for_set = [q for q in questions if q['set_id'] == set_id]
+            query_vectors = encoder.encode([q['question'] for q in questions_for_set])
+            for size in SIZES:
+                name = f'{C05_PREFIX}_{set_id}_{size}'
+                collection = client.get_collection(name)
+                if collection.count() < 5:
+                    raise ValueError(f'Not enough indexed chunks: {name}')
+                for q, vec in zip(questions_for_set, query_vectors):
+                    retrieved = collection.query(query_embeddings=[vec], n_results=5,
+                                                 include=['metadatas','distances'])
+                    records = retrieved['metadatas'][0]
+                    rank = next((i+1 for i, item in enumerate(records)
+                                 if sufficient(item, q['evidence'])), None)
+                    results.append({'collection': name, 'set_id': set_id, 'chunk_size': size,
+                                    'question_id': q['question_id'],
+                                    'hit1': int(rank is not None and rank<=1),
+                                    'hit3': int(rank is not None and rank<=3),
+                                    'hit5': int(rank is not None),
+                                    'rr': 1.0/rank if rank else 0.0,
+                                    'coverage5': evidence_coverage(records, q['evidence']),
+                                    'first_sufficient_rank': rank or '',
+                                    'retrieved_ids': '|'.join(retrieved['ids'][0])})
     out = ROOT/'results'
     out.mkdir(exist_ok=True)
     with (out/'per_question.csv').open('w', newline='', encoding='utf-8') as f:
@@ -91,7 +94,7 @@ def evaluate(db_path=DB, device='cpu', batch_size=4):
         writer.writeheader(); writer.writerows(results)
     summary = []
     for set_id in SETS:
-        for size in (256,512,1024):
+        for size in SIZES:
             group = [r for r in results if r['set_id']==set_id and r['chunk_size']==size]
             row = {'set_id':set_id, 'chunk_size':size, 'queries':len(group)}
             for metric in ('hit1','hit3','hit5','rr','coverage5'):

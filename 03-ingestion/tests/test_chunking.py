@@ -1,4 +1,5 @@
-from chunking import split, digest
+from enterprise_rag.chunking import split
+from enterprise_rag.source_integrity import digest
 
 class FakeTokenizer:
     """Fast-tokenizer-like whitespace offset stub; no external dependencies."""
