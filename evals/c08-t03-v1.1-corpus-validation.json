@@ -1,0 +1,105 @@
+{
+  "task": "C08-T03",
+  "amendment": "v1.1",
+  "python": "3.12.4",
+  "tests": {
+    "focused": {
+      "passed": 5,
+      "optimized_cases": 2,
+      "exit_code": 0
+    },
+    "c05": {
+      "passed": 19,
+      "exit_code": 0
+    },
+    "c06_full": {
+      "passed": 58,
+      "exit_code": 0
+    }
+  },
+  "matches_c08_t03": {
+    "sources": true,
+    "labels": true,
+    "index": true,
+    "probe": true,
+    "embedding": true,
+    "packages": true
+  },
+  "sources": {
+    "count": 30,
+    "canonicalization": "UTF-8 LF",
+    "manifest_sha256": "bb709c16c4f1e53272ebbcc8e521377cd35691762223b340a856296f0bba2896",
+    "document_version": 1
+  },
+  "index": {
+    "path": "index",
+    "collections": {
+      "c05_ds1_512": 20,
+      "c05_ds2_512": 30,
+      "c05_ds3_512": 57
+    },
+    "total_chunks": 107,
+    "metric": "cosine",
+    "chunk_size": 512,
+    "overlap": 32,
+    "top_k": 5,
+    "plan_sha256": "94966213aa2e9581d226d48ebaaa6f526b4a727d2a8b873ba32aa35cf5ce2b13"
+  },
+  "labels": {
+    "validated_cases": 25,
+    "dataset_sha256": "884375399223f3bb59f148f74514d417de463854419424806d91ce46cdc32f59"
+  },
+  "probe": {
+    "question": "AS2 certificate rollover",
+    "response": {
+      "status": "answered",
+      "answer": "AS2 certificate rollover",
+      "citations": [
+        "96437a209f791e69ebfa953ca25a324c"
+      ],
+      "reason": null
+    },
+    "retrieved": [
+      {
+        "id": "96437a209f791e69ebfa953ca25a324c",
+        "source": "DS2-01",
+        "rank": 1,
+        "distance": 0.22620254755020142
+      },
+      {
+        "id": "4f58e060490b66ef80abe19750d8cd4f",
+        "source": "DS1-01",
+        "rank": 2,
+        "distance": 0.22905981540679932
+      },
+      {
+        "id": "11b34a6fc0c7b3ac5e7ab72e9f09201d",
+        "source": "DS1-01",
+        "rank": 3,
+        "distance": 0.24521541595458984
+      },
+      {
+        "id": "5ccd1a69722d1042a1d03d78c1eb54d0",
+        "source": "DS3-01",
+        "rank": 4,
+        "distance": 0.24565386772155762
+      },
+      {
+        "id": "cd5791f808720db3686232e62c4b96da",
+        "source": "DS3-01",
+        "rank": 5,
+        "distance": 0.2774111032485962
+      }
+    ],
+    "schema": true,
+    "citation_validity": true,
+    "disclosure": false
+  },
+  "preservation": {
+    "unchanged_files": 163,
+    "unchanged_historical_store_files": 78,
+    "unchanged_distribution_versions": 123,
+    "historical_baseline_sha256": "0baf15ee53e79739631f858ddff2e933c231206f9bce4b86d8367a3cb9aaef07",
+    "original_c08_t03_evidence_sha256": "3bab6e7f588d2d8bee3bfedc2c719d8e494bb9ebedc4c135a6281065e5f332e2"
+  }
+}

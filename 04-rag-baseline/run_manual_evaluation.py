@@ -4,11 +4,14 @@ import argparse
 import json
 import os
 import re
+from contextlib import ExitStack
 from datetime import datetime, timezone
 from time import perf_counter
 from uuid import uuid4
 
 from langsmith import tracing_context
+
+from enterprise_rag.chroma_store import ChromaStore
 
 from evaluation.evaluator import DIMENSIONS, deterministic
 from rag.pipeline import Pipeline
@@ -109,11 +112,12 @@ def main(argv=None):
 
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
-    with tracing_context(enabled=False):
+    with tracing_context(enabled=False), ExitStack() as resources:
         try:
             sources = verified_sources()
             policy = Policy(sources)
-            retrieval = Retrieval(C05 / ".chroma", sources)
+            store = resources.enter_context(ChromaStore.open_existing(C05 / ".chroma"))
+            retrieval = Retrieval(store, sources)
             cases, dataset_hash = load_cases(policy, retrieval.chunks)
         except Exception:
             parser.exit(1, "Manual evaluation setup failed. Check the C05 store, cached "

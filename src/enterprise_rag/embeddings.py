@@ -2,6 +2,7 @@
 import numpy as np
 
 MODEL_NAME = 'Alibaba-NLP/gte-modernbert-base'
+VECTOR_DIMENSION = 768
 MODEL_REVISION = 'e7f32e3'  # Hugging Face revision; verify recorded resolved SHA locally.
 
 class Embedder:
@@ -31,7 +32,7 @@ class Embedder:
                                     convert_to_numpy=True, normalize_embeddings=True,
                                     show_progress_bar=False)
         vectors = np.asarray(vectors, dtype=np.float32)
-        if vectors.ndim != 2 or vectors.shape[0] != len(texts) or vectors.shape[1] != 768:
+        if vectors.ndim != 2 or vectors.shape[0] != len(texts) or vectors.shape[1] != VECTOR_DIMENSION:
             raise ValueError(f'Unexpected embedding shape {vectors.shape}')
         if not np.isfinite(vectors).all():
             raise ValueError('Non-finite embedding encountered')

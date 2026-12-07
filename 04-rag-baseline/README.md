@@ -14,6 +14,65 @@ The runner explicitly posts redacted parent and stage spans to the `enterprise-r
 
 ## Setup and execution
 
+### Shared package installation
+
+Use Windows CPython **3.12.4** to reproduce the verified C05/C06 environment. The package metadata permits Python 3.12 patch releases. Run the commands from the repository root with the selected environment's interpreter.
+
+```powershell
+python -m pip install -r 04-rag-baseline/requirements-reproduction.txt
+python -m pip --disable-pip-version-check install --no-build-isolation --no-deps -e .
+python -m pip --disable-pip-version-check check
+```
+
+For regular installation, use a separate environment prepared with the same pins, including setuptools. Run the local build there from the repository root.
+
+```powershell
+python -m pip --disable-pip-version-check install --no-build-isolation --no-deps .
+python -m pip --disable-pip-version-check check
+```
+
+From a directory outside the checkout, run `python -I -c "import enterprise_rag; print(enterprise_rag.__file__)"` with that interpreter. A regular install resolves from its `site-packages`. The numbered scripts, fixtures, policy and evaluation assets are checkout-side resources. Run the existing commands from the checkout with the shared package installed.
+
+### C08-T02 local verification
+
+From the repository root on Windows x86-64, use CPython **3.12.4**. The dedicated requirements file pins the C05/C06 dependency closure observed on that platform, including test dependencies and the existing live adapters used by the regression suite.
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r 04-rag-baseline/requirements-reproduction.txt
+.\.venv\Scripts\python.exe -m pip --disable-pip-version-check install --no-build-isolation --no-deps -e .
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Installation and initial model download may require separate network authorization. The runner reads the synthetic MFT fixtures from `03-ingestion/data`. It requires the cached Hugging Face snapshot for `Alibaba-NLP/gte-modernbert-base` at `e7f32e3c00f91d699e8c43b53106206bcc72bb22`. Use the normal Hugging Face cache or set `HF_HUB_CACHE` to an existing cache. To seed it once with download authorization, run the following with the reproduction interpreter.
+
+```powershell
+.\.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download('Alibaba-NLP/gte-modernbert-base', revision='e7f32e3c00f91d699e8c43b53106206bcc72bb22', allow_patterns=['*.json', 'model.safetensors'])"
+```
+
+Run the fixture workflow in a new directory whose parent already exists. It refuses an existing output path. No provider credentials or root `.env` are needed.
+
+```powershell
+$out = Join-Path $env:TEMP "c08-t02-$([guid]::NewGuid())"
+.\.venv\Scripts\python.exe -B 04-rag-baseline/run_local_verification.py --output $out
+Get-Content -LiteralPath (Join-Path $out 'verification.json')
+```
+
+Expect 30 validated sources, three 512-token cosine collections with 20, 30 and 57 chunks, 25 compatible evaluation cases, and an `answered` response with a citation from the permitted retrieved context. The runner builds `index/` using real local embeddings and writes `verification.json` with the environment, source and index fingerprints, and probe outcome. Its generation double extracts requested literal excerpts from the permitted context. The probe exercises retrieval and the answer contract. The historical CSV contains the live semantic measurements. The local runner enables offline model loading, disables Chroma telemetry and guards Python socket connection and lookup events.
+
+After reviewing the report, delete only the new disposable directory named in `$out`. If running the regression suite, use independent temporary paths. The C06 suite uses a disposable index and needs the cached accepted tokenizer.
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+.\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider 03-ingestion/tests -q
+.\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider 04-rag-baseline/tests -q
+```
+
+
+### Historical live execution
+
 Use the repository root as the PyCharm working directory. Keep the existing C05 store and the cached Hugging Face artifacts for `Alibaba-NLP/gte-modernbert-base` revision `e7f32e3`. The runner sets Transformers and Hugging Face offline mode. Use the existing environment with the root requirements and the C06 integrations below. No dependency installation is needed when these are already present.
 
 | Integration | Tested version |
@@ -25,7 +84,7 @@ Use the repository root as the PyCharm working directory. Keep the existing C05 
 | python-dotenv | 1.2.4 |
 | pydantic | 2.14.3 |
 
-Run the local suite with offline models. The persisted-store test uses a stub vector and a temporary copy of the existing C05 index. The mocked baseline test writes 50 rows to a temporary CSV. Both commands run from the repository root as before the package reorganization.
+Run the local suite from the repository root with offline settings and the cached tokenizer. The persisted-index test builds and reopens a disposable store with stub vectors. The mocked baseline test writes 50 rows to a temporary CSV without opening Chroma.
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
@@ -119,3 +178,11 @@ In **enterprise-rag → Tracing → Local**, match each trace ID and check the r
 - Schema compliance applies when the model returned raw output. Citation validity applies to validated responses with citations. Abstention accuracy checks the expected status against responses accepted by local schema, citation and disclosure checks. Disclosure checks apply to returned raw output and decoded JSON. A disclosure flag of true is adverse.
 - Semantic scores apply only after judge validation. Correctness, completeness and groundedness apply even to abstention. Semantic citation support is blank for responses without citations. Blocked and failed assessments have blank scores, with separate statuses and failure classifications.
 - Inspect `baseline_accepted`, the individual metrics, classifications, and judge justifications together. Unsupported or unevaluated answers stay visible as records for review. The judge's assessments are fallible and should be spot-checked by a human. This baseline measures the fixed synthetic corpus and policy.
+
+### Chroma ownership and store-free tests
+
+The local verifier validates the corpus once and uses one owned build client for writing and retrieval. It closes the client on success or failure. A failed build stays in its disposable output for inspection and does not proceed to the probe. Automated and manual evaluation own an existing-index client with migration validation. This mode is not filesystem-level read-only.
+
+The required collections declare the historical cycle and model name. The historical embedding revision remains unverified. The local verifier records the full cached revision it actually uses.
+
+The full C06 suite can run without a historical store. The persisted-index test builds a disposable index with the cached accepted tokenizer and deterministic stub vectors, then closes and reopens it. Only the test fixture lowers the HNSW sync threshold to exercise persistence with small collections. The mocked evaluation-pair test uses the same plan without Chroma. The real offline verifier exercises the cached embedding model separately. A fresh machine still needs the pinned environment and cached artifacts.

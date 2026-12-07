@@ -22,12 +22,22 @@ An **independent learning-cycle implementation** (not an evolving product). The 
 ## Setup on Windows / PyCharm
 
 1. In your existing `enterprise-rag` repo, create a new feature branch **before copying files**, associated with the existing C05 learning Issue. Extract the `03-ingestion` directory into the repository root.
-2. Keep the repository's existing root `requirements.txt` and `.env`; merge the lines from `03-ingestion/requirements-c05.txt` into the root requirements file after reviewing compatibility with C03/C04. No secrets are required. Python 3.11 is a reasonable starting environment.
+2. Use the root requirements for the historical C05 experiment. For the version-pinned C05/C06 fixture workflow on Windows with Python 3.12.4, see [local verification](../04-rag-baseline/README.md#c08-t02-local-verification). C05 ingestion requires no credentials.
+
+Manifest hashes and passage offsets refer to canonical UTF-8 text with LF line endings. Ingestion accepts LF, CRLF and standalone CR checkout representations and rejects invalid UTF-8 or a content hash mismatch.
 3. In the PyCharm terminal (repo root), install dependencies using your existing virtual environment:
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
+
+Install the shared package from the repository root before running the C05 scripts or tests. The local build requires the pinned setuptools backend already installed. The verified C05/C06 environment is Windows CPython 3.12.4. See the [shared package setup](../04-rag-baseline/README.md#shared-package-installation) for editable and regular installation with the reproduction pins.
+
+```powershell
+python -m pip --disable-pip-version-check install --no-build-isolation --no-deps -e .
+```
+
+The installed package supplies the reusable code. These commands still use fixture, configuration and result paths in the checkout.
 
 4. Run dependency-light tests, then check actual model token lengths:
 
@@ -149,3 +159,8 @@ All three questions ranked the *same* DS3-04 chunk first in the 256-token collec
 - Chroma collection/index configuration: https://cookbook.chromadb.dev/core/configuration/
 - LangChain documentation (roadmap study resource, not a dependency): https://docs.langchain.com/oss/python/langchain/overview
 
+### Chroma ownership and rebuilding
+
+Ingestion owns a build-mode client and closes it after writing. Evaluation opens the existing database with migration validation and closes it after querying. Existing-index mode requires a database file before opening and is not filesystem-level read-only.
+
+The historical ingest command replaces its collections in place. A failure during deletion, creation or batch writing can leave collections absent, empty, partially populated or mixed-version. Use a disposable store for verification and leave historical results untouched.

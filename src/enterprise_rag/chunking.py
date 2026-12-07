@@ -4,7 +4,8 @@ The chunk budget includes the tokens introduced by the embedding model's
 special-token encoding. Windows themselves are over content tokens.
 """
 from dataclasses import dataclass
-from hashlib import sha256
+
+from .source_integrity import digest
 
 SIZES = (256, 512, 1024)
 
@@ -21,8 +22,8 @@ class Chunk:
     token_count: int
 
 
-def digest(text: str) -> str:
-    return sha256(text.encode('utf-8')).hexdigest()
+def overlap_for(chunk_size):
+    return chunk_size // 16
 
 
 def split(text: str, source_id: str, chunk_size: int, tokenizer) -> list[Chunk]:
@@ -30,7 +31,7 @@ def split(text: str, source_id: str, chunk_size: int, tokenizer) -> list[Chunk]:
         raise ValueError(f'Unsupported chunk size: {chunk_size}')
     if not text.strip():
         raise ValueError('Empty document')
-    overlap = chunk_size // 16
+    overlap = overlap_for(chunk_size)
     overhead = tokenizer.num_special_tokens_to_add(pair=False)
     capacity = chunk_size - overhead
     if capacity <= overlap:

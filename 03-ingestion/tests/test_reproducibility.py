@@ -1,5 +1,5 @@
-from chunking import digest
-from ingest import plan_fingerprint
+from enterprise_rag.source_integrity import digest
+from enterprise_rag.ingestion import plan_fingerprint
 
 def test_fingerprint_stable_under_dict_order():
     a={'c05_ds1_256':[{'id':'a','text':'x','metadata':{'a':1,'b':2}}]}

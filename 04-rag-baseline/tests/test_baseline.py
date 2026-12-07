@@ -1,18 +1,26 @@
 import csv
 import json
 from datetime import datetime, timezone
-from shutil import copytree
 from types import SimpleNamespace
 
 import pytest
 from langsmith import agent_address
+
+from enterprise_rag.chroma_store import ChromaStore
+from enterprise_rag.embeddings import MODEL_NAME, VECTOR_DIMENSION
+from enterprise_rag.index_profiles import (
+    C05_CHUNK_SIZE, C05_COLLECTION_METADATA, C05_DOCUMENT_COUNT, C05_DOCUMENT_VERSION,
+    C05_LOCAL_REVISION, C05_PREFIX,
+)
+from enterprise_rag.ingestion import make_plan, write_index
+from enterprise_rag.source_integrity import load_documents
 
 from evaluation.evaluator import DIMENSIONS, aggregate, evaluate
 from rag import services
 from rag.contracts import Answer
 from rag.pipeline import Pipeline
 from rag.policy import Policy
-from rag.retrieval import C05, Chunk, Retrieval, verified_sources, verify_collections
+from rag.retrieval import C05, Chunk, Retrieval, verified_sources
 from rag.services import Model, Tracer
 from run_baseline import append_run, load_cases, run_once
 
@@ -53,20 +61,43 @@ def scored(citations=True, grounded=True):
 def test_missing_store_never_created(tmp_path):
     path = tmp_path / "missing"
     with pytest.raises(ValueError, match="missing"):
-        verify_collections(path)
+        ChromaStore.open_existing(path)
     assert not path.exists()
 
 
 @pytest.fixture(scope="module")
-def actual_index(sources, tmp_path_factory):
-    class StubEncoder:
-        def encode(self, prompts):
-            assert len(prompts) == 1
-            return [[1.0] + [0.0] * 767]
+def checked_plan():
+    from transformers import AutoTokenizer
 
-    path = tmp_path_factory.mktemp("c06-index") / ".chroma"
-    copytree(C05 / ".chroma", path)
-    return Retrieval(path, sources, StubEncoder())
+    documents = load_documents(C05 / "data", expected_count=C05_DOCUMENT_COUNT)
+    tokenizer = AutoTokenizer.from_pretrained(
+        MODEL_NAME, revision=C05_LOCAL_REVISION, use_fast=True, local_files_only=True,
+    )
+    return make_plan(documents, tokenizer, sizes=(C05_CHUNK_SIZE,),
+                     collection_prefix=C05_PREFIX, document_version=C05_DOCUMENT_VERSION)
+
+
+@pytest.fixture
+def actual_index(sources, checked_plan, tmp_path, monkeypatch):
+    class StubEncoder:
+        def encode(self, texts):
+            return [[1.0] + [0.0] * (VECTOR_DIMENSION - 1) for _ in texts]
+
+    path = tmp_path / "chroma"
+    encoder = StubEncoder()
+    with ChromaStore.create(path) as build:
+        create_collection = build.client.create_collection
+
+        def create_small_collection(*, configuration, **kwargs):
+            # These fixture collections are smaller than Chroma's default sync threshold.
+            configuration["hnsw"].update(batch_size=5, sync_threshold=5)
+            return create_collection(configuration=configuration, **kwargs)
+
+        monkeypatch.setattr(build.client, "create_collection", create_small_collection)
+        write_index(checked_plan, encoder, build, collection_metadata=C05_COLLECTION_METADATA)
+    with ChromaStore.open_existing(path) as reopened:
+        assert reopened.client.get_settings().migrations == "validate"
+        yield Retrieval(reopened, sources, encoder)
 
 
 def test_persisted_index_and_dataset(actual_index, policy):
@@ -173,8 +204,14 @@ def test_retrieval_miss_and_judge_failure_are_independent(policy):
     assert status == "judge_error"
 
 
-def test_mocked_pair_preserves_fifty_records(actual_index, policy, tmp_path):
-    cases, fingerprint = load_cases(policy, actual_index.chunks)
+def test_mocked_pair_preserves_fifty_records(checked_plan, policy, tmp_path):
+    chunks = {}
+    for rows in checked_plan.values():
+        for row in rows:
+            meta = row["metadata"]
+            chunks[row["id"]] = Chunk(row["id"], meta["document_id"], meta["start_char"],
+                                      meta["end_char"], row["text"])
+    cases, fingerprint = load_cases(policy, chunks)
     def generate(*_):
         return '{"status":"abstained","answer":"Insufficient evidence.","citations":[],"reason":"Unavailable."}', {}
 
